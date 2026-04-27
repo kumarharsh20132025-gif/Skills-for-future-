@@ -1,0 +1,824 @@
+/* ===============================
+   🌟 Skill for Future — Light Theme
+   =============================== */
+
+:root {
+  --bg: #fdfdfd;
+  --card-bg: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --accent: #0078ff;
+  --accent-light: #e8f2ff;
+  --border: #ddd;
+  --success: #2ecc71;
+  --error: #e74c3c;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.05);
+  --transition: all 0.25s ease;
+}
+
+/* Reset + Basics */
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100%;
+}
+button, input {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Layout */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.top-info {
+  font-size: 0.9rem;
+}
+.card {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.footer {
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Views */
+.view {
+  display: none;
+}
+.view:not(.hidden) {
+  display: block;
+}
+.hidden {
+  display: none !important;
+}
+
+/* Buttons */
+.btn, .outline {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  margin: 5px;
+}
+.btn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+}
+.btn:hover {
+  background: #006ae6;
+}
+.outline {
+  background: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.outline:hover {
+  background: var(--accent-light);
+}
+
+/* Input */
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Skill Cards Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 10px;
+}
+.skill-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+/* Question & Options */
+.question-box {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.options-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.options-box button {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.options-box button:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+/* XP Bar */
+.xpbar {
+  width: 100%;
+  height: 14px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+.xpfill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* Feedback */
+.feedback {
+  font-weight: 600;
+  text-align: center;
+  margin-top: 15px;
+}
+.feedback.correct {
+  color: var(--success);
+}
+.feedback.wrong {
+  color: var(--error);
+}
+
+/* Leaderboard */
+.leaderboard-list {
+  padding-left: 20px;
+}
+.leaderboard-list li {
+  margin-bottom: 6px;
+}
+
+/* Utility classes */
+.mt { margin-top: 20px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* Toggle Music Button */
+#toggleMusic {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+#toggleMusic:hover {
+  background: #006ae6;
+}
+
+/* Dashboard header layout */
+.dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dash-controls button {
+  margin-left: 6px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  #toggleMusic {
+    width: 44px;
+    height: 44px;
+  }
+}
+/* ===============================
+   ✨ Logo + Credits Section
+   =============================== */
+
+.credits-section {
+  text-align: center;
+  margin-top: 30px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.app-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 0 15px rgba(0, 120, 255, 0.15);
+}
+
+.credits-text {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 3px 0;
+}
+
+/* Animation Effects */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+/* 🌟 Animated Logo — rotate + glow (smooth & light) */
+.app-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite, rotateLogo 20s linear infinite;
+  box-shadow: 0 0 15px rgba(0, 120, 255, 0.2); /* very light blue glow */
+  transition: box-shadow 0.5s ease;
+}
+
+.app-logo:hover {
+  box-shadow: 0 0 25px rgba(0, 120, 255, 0.4); /* soft glow on hover */
+}
+
+/* Floating and rotating animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes rotateLogo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+/* 🏆 Leaderboard Button Style */
+#openLeaderboard {
+  background: linear-gradient(135deg, #00b4ff, #0078d7);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#openLeaderboard:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0, 180, 255, 0.5);
+}
+/* ===============================
+   🏆 Leaderboard Modal
+   =============================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeInModal 0.4s ease-in-out;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 20px;
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.25);
+  animation: popIn 0.4s ease-in-out;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Table inside leaderboard */
+#leaderboardTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+#leaderboardTable th,
+#leaderboardTable td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+#leaderboardTable th {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Highlight for your name */
+#leaderboardTable tr.highlight {
+  background: #dff9fb;
+  color: #000;
+  font-weight: bold;
+  box-shadow: inset 0 0 8px rgba(0,180,255,0.3);
+  border-left: 4px solid var(--accent);
+}
+
+/* Close button inside modal */
+#closeLeaderboard {
+  margin-top: 15px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#closeLeaderboard:hover {
+  background: #006ae6;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+  #leaderboardTable th, #leaderboardTable td {
+    padding: 6px;
+    font-size: 0.9rem;
+  }
+}
+#clearCacheBtn {
+  background: #ff5555;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-top: 12px;
+  cursor: pointer;
+}
+#clearCacheBtn:hover {
+  background: #ff3333;
+}
+/* ===============================
+   ⚙️ Settings Version Text
+   =============================== */
+
+.version-text {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 15px;
+  opacity: 0.8;
+}
+
+/* ===============================
+   ✨ Skill Selection Animation
+   =============================== */
+
+.skill-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 15px rgba(0, 120, 255, 0.3);
+}
+
+/* Optional: fade-in effect when skills appear */
+.skills-grid {
+  animation: fadeSkills 0.6s ease-in-out;
+}
+
+@keyframes fadeSkills {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ==============================
+   How to Play — Popup Styling
+   ============================== */
+.how-to-play-btn {
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease;
+}
+
+.how-to-play-btn:hover {
+  background: #3b7ac0;
+}
+
+.how-to-play-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  text-align: center;
+}
+
+.how-to-play-popup h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.how-to-play-popup p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.how-to-play-popup button {
+  background: #4a90e2;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.how-to-play-popup button:hover {
+  background: #3b7ac0;
+}
+
+/* Dimmed background when popup is open */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+.skill-card.clicked {
+  animation: pulse 0.4s ease;
+  box-shadow: 0 0 20px rgba(0,180,255,0.5);
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+/* ===============================
+   ⚡ Animated Skill Loading Colors
+   =============================== */
+
+.skill-loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  z-index: 9999;
+  overflow: hidden;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.skill-loading.hidden {
+  display: none;
+}
+
+.skill-loading .loading-content {
+  animation: popIn 0.8s ease-in-out;
+}
+
+#loadingSkillName {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.loading-text {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  animation: blink 1.5s infinite;
+}
+
+/* --- Base animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+/* ===================================================
+   🌟 Dashboard Big Buttons (Learn / Test)
+   =================================================== */
+.big-btn {
+  width: 90%;
+  max-width: 320px;
+  display: block;
+  margin: 14px auto;
+  padding: 16px 0;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.big-btn.btn {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: #fff;
+  border: none;
+}
+
+.big-btn.outline {
+  background: transparent;
+  border: 2px solid #007bff;
+  color: #007bff;
+}
+
+.big-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+/* ============================================
+   ADVANCED RESPONSIVE DESKTOP MODE
+   (Activates on screens 768px and above)
+   ============================================ */
+@media (min-width: 768px) {
+
+  /* --- Main Card becomes wider --- */
+  main.card {
+    max-width: 950px;
+    padding: 40px 50px;
+    border-radius: 20px;
+    margin-top: 40px;
+  }
+
+/* --- Dashboard buttons grid --- */
+.skill-grid, .learn-grid, .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+  /* --- Large desktop titles --- */
+  h1, h2, h3 {
+    font-size: 2.1rem !important;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* --- Paragraph improvement --- */
+  p, .instructions, #learnSkillText {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  /* --- Buttons upgrade for desktop --- */
+  .btn, button {
+    font-size: 1.1rem;
+    padding: 14px 22px !important;
+    border-radius: 12px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  /* Button hover animation */
+  .btn:hover, button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+
+  /* --- Option buttons more spaced --- */
+  .option-btn {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  /* --- XP bar larger --- */
+  #xpBarFill {
+    height: 14px !important;
+    border-radius: 10px;
+  }
+
+  .xp-bar {
+    height: 14px !important;
+    border-radius: 10px;
+  }
+
+  /* --- Improved layout for quiz box --- */
+  #questionBox {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+
+  #optionsBox {
+    max-width: 600px;
+    margin: auto;
+  }
+
+  /* --- Learn Mode improvement --- */
+  #learnModeView {
+    padding: 20px 40px;
+  }
+
+  #learnSkillText {
+    max-width: 750px;
+    margin: auto;
+  }
+
+  /* --- Leaderboard responsive table --- */
+  table {
+    font-size: 1.1rem;
+  }
+}
+
+/* ============================================
+   ULTRA DESKTOP MODE (VERY LARGE SCREENS)
+   (Screens 1200px and above)
+   ============================================ */
+@media (min-width: 1200px) {
+
+  main.card {
+    max-width: 1100px;
+    padding: 50px 60px;
+  }
+
+  .skill-grid, .learn-grid {
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+  }
+
+  h1, h2, h3 {
+    font-size: 2.5rem !important;
+  }
+
+  p, #learnSkillText {
+    font-size: 1.2rem;
+  }
+
+  .btn, button {
+    font-size: 1.2rem;
+    padding: 18px 26px !important;
+  }
+}
+.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 20px; }
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ffffff30;
+}
+/* ---------------------------
+   DESKTOP / LAPTOP RESPONSIVE MODE
+----------------------------*/
+@media (min-width: 900px) {
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh; /* Full screen */
+        overflow: hidden; /* Removes scroll */
+        background-size: cover;
+        background-attachment: fixed;
+    }
+
+    .container, .main-screen, .quiz-screen, .lesson-screen, .settings-screen {
+        width: 90vw;
+        height: 90vh;
+        margin: auto;
+        border-radius: 14px;
+        overflow-y: auto; /* scroll inside the box, not the whole page */
+        box-shadow: 0px 0px 22px rgba(0,0,0,0.2);
+        background: rgba(255,255,255,0.08); /* you can change */
+        backdrop-filter: blur(8px);
+    }
+
+    button, .skill-btn, .start-btn {
+        font-size: 1.3rem;
+        padding: 14px 26px;
+    }
+
+    h1, h2, h3, .title {
+        font-size: 2rem;
+    }
+
+    /* Quiz layout side by side rather than long list */
+    .quiz-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    /* AI chatbox larger */
+    #aiResponseBox, #aiInput {
+        font-size: 1.2rem;
+    }
+}

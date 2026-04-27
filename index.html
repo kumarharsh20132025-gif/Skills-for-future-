@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skill for Future — Learn by Playing</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#4a90e2">
+
+  <style>
+    /* FULL SCREEN WEBSITE RESPONSIVE (ONLY ADDED — NOTHING ELSE EDITED) */
+    html, body {
+      height:100%;
+      width:100%;
+      margin:0;
+      padding:0;
+      overflow-x:hidden;
+    }
+    main.card {
+      width:100%;
+      max-width:100%;
+      height:auto;
+      padding:20px;
+      background:none;
+      border-radius:0;
+      box-shadow:none;
+    }
+    .view {
+      width:100%;
+      min-height:100vh;
+      box-sizing:border-box;
+      padding:25px 15px;
+    }
+
+
+
+    /* --------------------------- */
+    /* YOUR ORIGINAL CSS (UNCHANGED) */
+    /* --------------------------- */
+
+    .app-logo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; display: block; margin: 10px auto; }
+    .xp-bar-container { background:#ddd; border-radius:8px; height:12px; width:100%; overflow:hidden; margin-top:5px; }
+    .xp-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,#4a90e2,#50e3c2); transition:width 0.5s ease-in-out; }
+    #resetWebsiteBtn { background-color:#28a745; color:white; border:none; }
+    #resetWebsiteBtn:hover { background-color:#218838; }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:15px; margin-top:15px; }
+    .skill-btn { background:#f9f9f9; border:2px solid #4a90e2; border-radius:12px; padding:15px; font-size:1rem; font-weight:600; cursor:pointer; transition:all .3s ease; box-shadow:0 3px 6px rgba(0,0,0,0.1); }
+    .skill-btn:hover { background:#4a90e2; color:#fff; transform:translateY(-3px); box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+    #questionCounter { font-size:.9rem; color:#666; margin-top:-5px; margin-bottom:10px; text-align:center; }
+    #writtenAnswer { width:100%; min-height:100px; padding:10px; margin-top:10px; border:2px solid #4a90e2; border-radius:8px; font-size:1rem; resize:vertical; box-sizing:border-box; }
+
+    #answerFeedback { text-align:center; font-weight:bold; margin-top:10px; display:none; }
+    #answerFeedback.correct { color:green; }
+    #answerFeedback.wrong { color:red; }
+
+    #levelUpPopup {
+      position:fixed; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      background:#4a90e2; color:#fff; padding:20px 30px;
+      border-radius:12px; font-size:1.2rem;
+      display:none; box-shadow:0 5px 15px rgba(0,0,0,0.3);
+      z-index:999; animation:popIn 0.4s ease;
+    }
+    @keyframes popIn {
+      from { transform:translate(-50%,-60%) scale(0.9); opacity:0; }
+      to { transform:translate(-50%,-50%) scale(1); opacity:1; }
+    }
+
+    #learnSkillContent {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #333;
+      display: none;
+    }
+
+    body.dark {
+      background:#111 !important;
+      color:#f1f1f1 !important;
+    }
+    body.dark .card { background:#1a1a1a !important; }
+    body.dark .skill-btn { background:#222; color:#fff; border-color:#50e3c2; }
+    body.dark .muted { color:#bbb !important; }
+    body.dark footer { color:#bbb; }
+
+
+/* SETTINGS PANEL — BLUE BUTTONS */
+#settingsView button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#settingsView button:hover { transform:translateY(-3px); background:#3b7ccc; }
+#closeSettings { background:#ddd; color:#111; }
+#closeSettings:hover { background:#ccc; }
+
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Skill for Future</div>
+      <div id="topInfo" class="top-info">
+        Guest — XP <span id="xpCount">0</span> • Level <span id="levelCount">1</span>
+      </div>
+    </header>
+
+    <main class="card">
+
+      <!-- HOME -->
+      <section id="homeView" class="view">
+        <h1>Welcome — Learn by Playing</h1>
+        <p class="muted">Sign in to save progress or continue as guest. Each skill includes 100 unique MCQs.</p>
+
+        <div class="controls">
+          <button id="btnLogin" class="btn">Sign in / Create</button>
+          <button id="btnGuest" class="outline">Continue as Guest</button>
+        </div>
+
+        <div class="credits-section">
+          <img src="images/logo.png" alt="Skill for Future Logo" class="app-logo">
+          <div class="credits-text">Made by <strong>Harsh Kumar Singh</strong></div>
+          <div class="credits-text">Built with ❤️ using Acode</div>
+        </div>
+      </section>
+
+      <!-- LOGIN -->
+      <section id="loginView" class="view hidden">
+        <h2>Sign in</h2>
+        <input id="nameInput" type="text" placeholder="Enter your name" />
+        <div class="controls">
+          <button id="doLogin" class="btn">Join</button>
+          <button class="outline" onclick="show('homeView'); playClick();">Back</button>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboardView" class="view hidden">
+        <h2>Dashboard</h2>
+        <div class="muted small">Progress saved locally • XP unlocks new skills</div>
+
+        <div class="xp-display">
+          <p>XP: <span id="xpCountDash">0</span> / 100 • Level <span id="levelCountDash">1</span></p>
+          <div class="xp-bar-container"><div id="xpBarFill" class="xp-bar-fill"></div></div>
+        </div>
+
+        <div class="controls mb">
+          <button id="openLeaderboard" class="outline">🏆 View Leaderboard</button>
+          <button id="openSettings" class="outline">⚙️ Settings</button>
+        </div>
+
+        <button id="howToPlayBtn" class="btn" onclick="show('howToPlayView'); playClick();">🎮 How to Play</button>
+
+        <div class="controls mb">
+          <button id="learnSkillsBtn" class="btn big-btn" onclick="show('learnView'); playClick();">📘 Learn New Skills</button>
+          <button id="testSkillsBtn" class="outline big-btn" onclick="show('testView'); playClick();">🧩 Test Skills Knowledge</button>
+        </div>
+
+        <div class="controls mb">
+          <button id="resetProgressBtn" class="outline">Reset Progress</button>
+          <button id="resetWebsiteBtn" class="outline">Reset Website</button>
+        </div>
+      </section>
+
+      <!-- LEARN -->
+      <section id="learnView" class="view hidden">
+        <h2>📘 Learn New Skills</h2>
+        <p class="muted">Select a skill to start learning step-by-step.</p>
+
+        <div id="learnSkillsGrid" class="skills-grid">
+          <button class="skill-btn" onclick="startLearning('Python')">🐍 Python</button>
+          <button class="skill-btn" onclick="startLearning('Financial Literacy')">💰 Financial Literacy</button>
+          <button class="skill-btn" onclick="startLearning('Critical Thinking')">🧠 Critical Thinking</button>
+          <button class="skill-btn" onclick="startLearning('Web Development')">🌐 Web Development</button>
+          <button class="skill-btn" onclick="startLearning('AI & Technology')">🤖 AI & Technology</button>
+        </div>
+
+        <div id="learnSkillContent"></div>
+
+        <div class="controls">
+          <button class="outline" onclick="show('dashboardView'); playClick();">Back</button>
+        </div>
+      </section>
+
+
+      <!-- TEST -->
+      <section id="testView" class="view hidden">
+        <h2>🧩 Test Your Skills</h2>
+        <div id="testSkillsGrid" class="skills-grid">
+          <button class="skill-btn" onclick="selectSkill('python')">🐍 Python</button>
+          <button class="skill-btn" onclick="selectSkill('financial')">💰 Financial Literacy</button>
+          <button class="skill-btn" onclick="selectSkill('critical')">🧠 Critical Thinking</button>
+          <button class="skill-btn" onclick="selectSkill('web')">🌐 Web Development</button>
+          <button class="skill-btn" onclick="selectSkill('ai')">🤖 AI & Technology</button>
+        </div>
+        <div class="controls">
+          <button class="outline" onclick="show('dashboardView'); playClick();">Back</button>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="playView" class="view hidden">
+        <h2 id="skillTitle">Skill</h2>
+        <div id="questionCounter">1 / 100</div>
+        <div id="questionBox">Question here</div>
+
+        <div id="answerFeedback"></div>
+        <div id="optionsBox"></div>
+        <textarea id="writtenAnswer" class="hidden" placeholder="Type your answer here..."></textarea>
+        <div class="controls">
+          <button id="backBtn" class="outline" onclick="show('testView'); playClick();">Back</button>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY -->
+      <section id="howToPlayView" class="view hidden">
+        <h2>🎮 How to Play</h2>
+        <p class="muted">
+          1️⃣ Choose a skill to test or learn.<br>
+          2️⃣ Answer questions to earn XP.<br>
+          3️⃣ Level up and unlock new skills.<br>
+          4️⃣ Track your rank in the leaderboard!
+        </p>
+        <button class="outline" onclick="show('dashboardView'); playClick();">Back</button>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settingsView" class="view hidden">
+        <h2>⚙️ Settings</h2>
+        <p class="muted">Change sound, reset progress, and display options.</p>
+
+        <!-- SOUND BUTTON -->
+        <button id="musicToggle" class="sound-btn">Sound: ON</button>
+
+        <!-- DARK MODE BUTTON -->
+        <button id="themeToggle" class="outline">Dark Mode: OFF</button>
+
+        <button id="closeSettings" class="outline">Close</button>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section id="leaderboardView" class="view hidden">
+        <h2>🏆 Leaderboard</h2>
+        <table id="leaderboardTable">
+          <thead><tr><th>No.</th><th>Name</th><th>Level</th><th>XP</th></tr></thead>
+          <tbody id="leaderboardBody"><tr><td colspan="4" style="text-align:center;">No data yet</td></tr></tbody>
+        </table>
+        <button id="closeLeaderboard" class="outline">Close</button>
+      </section>
+    </main>
+
+    <footer class="footer small muted">
+      Game based skill learning
+    </footer>
+  </div>
+
+  <div id="levelUpPopup">🎉 Level Up! Great job!</div>
+
+  <audio id="bgAudio" src="sounds/background.mp3" loop preload="auto"></audio>
+  <audio id="clickAudio" src="sounds/click.mp3" preload="auto"></audio>
+  <audio id="correctAudio" src="sounds/correct.mp3" preload="auto"></audio>
+  <audio id="wrongAudio" src="sounds/wrong.mp3" preload="auto"></audio>
+  <audio id="levelAudio" src="sounds/levelup.mp3" preload="auto"></audio>
+
+  <!-- LEARN MODE -->
+  <script>
+    function startLearning(skill) {
+      const grid = document.getElementById("learnSkillsGrid");
+      const content = document.getElementById("learnSkillContent");
+      grid.style.display = "none";
+      content.style.display = "block";
+
+      let currentLesson = 1;
+      const totalLessons = 50;
+
+      function renderLesson() {
+        content.innerHTML = `
+          <h3>${skill}</h3>
+          <p>Lesson ${currentLesson} / ${totalLessons}</p>
+          <div class="controls">
+            <button class="btn" onclick="nextLesson()">Next Lesson</button>
+            <button class="outline" onclick="backToLearn()">Back</button>
+          </div>
+        `;
+      }
+
+      window.nextLesson = function () {
+        if (currentLesson < totalLessons) {
+          currentLesson++;
+          renderLesson();
+        } else {
+          alert("🎉 You finished all lessons for " + skill + "!");
+        }
+      };
+
+      window.backToLearn = function () {
+        grid.style.display = "grid";
+        content.style.display = "none";
+        content.innerHTML = "";
+      };
+
+      renderLesson();
+    }
+  </script>
+
+  <!-- DARK MODE SCRIPT -->
+  <script>
+    const themeBtn = document.getElementById("themeToggle");
+
+    if (localStorage.getItem("darkmode") === "enabled") {
+      document.body.classList.add("dark");
+      themeBtn.textContent = "Dark Mode: ON";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      if (document.body.classList.contains("dark")) {
+        themeBtn.textContent = "Dark Mode: ON";
+        localStorage.setItem("darkmode", "enabled");
+      } else {
+        themeBtn.textContent = "Dark Mode: OFF";
+        localStorage.removeItem("darkmode");
+      }
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

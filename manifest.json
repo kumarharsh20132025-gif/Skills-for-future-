@@ -1,0 +1,24 @@
+{
+  "name": "Skill for Future — Learn by Playing",
+  "short_name": "Skill for Future",
+  "description": "A fun learning game to build your future-ready skills — Python, Finance, Critical Thinking, AI & Web Development.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4a90e2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/icon192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "images/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ]
+}
